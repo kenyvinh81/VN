@@ -307,59 +307,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
 (function () {
     var GH = 'https://media.githubusercontent.com/media/ximaotv/khoapp/main/';
     var CATS = [
-        ['cat-youtube', 'YouTube', [
-            ['YouTubeTV Nội Địa', 'app-ytb', 'ytb.apk'],
-            ['YouTube Tizen', 'app-googletv-ytb', 'ytb2.apk'],
-            ['VXM Karaoke', 'app-karaoke', 'karaoke.apk'],
-            ['YouTube Fix RAM Yếu', 'app-googletv-ytb', 'tizen.apk'],
-            ['SmartTube Stable', 'app-smarttube', GH + 'smarttube.apk'],
-            ['TikTok Lite', 'app-tiktok-lite', 'tiktok.apk']]],
-        ['cat-phim', 'Xem Phim', [
-            ['Ximao Film', 'app-ximaofilm', 'ximaofilm.apk'],
-            ['Phim4K', 'app-phim4k', 'phim4k.apk'],
-            ['Chợ Phim', 'app-chophim', 'chophim.apk'],
-			['Cinema AI', 'app-cinema', 'cinema.apk'],
-            ['NVC Phim', 'app-NVC', 'NVC.apk'],
-            ['Sài Gòn Phim', 'app-saigonphim', 'sgphim.apk'],
-            ['Rạp Phim', 'app-rapphim', 'rapphim.apk'],
-            ['Netflix (Yêu cầu dùng chuột)', 'app-netflix', 'netflix.apk'],
-            ['HBO Max', 'app-hbomax', GH + 'hbomax.apk']]],
-        ['cat-tv', 'Truyền Hình', [
-            ['VietMITV', 'app-vietmitv', 'vietmitv.apk'],
-            ['QuanTV', 'app-quantv', 'quantv.apk'],
-            ['VietPlayTV', 'app-vietplaytv', 'vietplaytv.apk'],
-            ['VAppTV', 'app-vapptv', 'vapp.apk'],
-            ['FPT Play', 'app-fptplay', GH + 'fptplay14.apk'],
-            ['TV360', 'app-tv360', GH + 'tv360.apk'],
-            ['VTV Go', 'app-vtvgo', GH + 'vtvgo.apk'],
-            ['VTV Prime', 'app-vtvprime', GH + 'vtvprime.apk'],
-            ['MyTV', 'app-mytv', GH + 'mytv.apk'],
-			['LuXuBu-TV', 'app-luxubu', 'luxubu.apk'],
-            ['Sport Stream', 'app-sport-stream', 'sportstream.apk'],
-            ['Get Out', 'app-get-out', 'getout.apk']]],
-        ['cat-dieukhien', 'Trợ Lý Giọng Nói', [
-            ['MapVoice', 'app-mapvoice', 'mapvoice.apk'],
-            ['Super Voice', 'app-supervoice', 'supervoice.apk'],
-            ['Google Voice', 'app-voice', 'voice.apk'],
-            ['Giọng nói Kiki', 'app-kiki', 'kiki.apk']]],
-        ['cat-camera', 'Camera An Ninh', [
-            ['Imou Camera', 'app-imou', GH + 'imou.apk'],
-            ['Yoosee Camera', 'app-yoosee', GH + 'yoosee.apk'],
-            ['EZVIZ Camera', 'app-ezviz', GH + 'ezviz.apk'],
-            ['HIK Camera', 'app-hik', GH + 'hik.apk']]],
-        ['cat-khac', 'Ứng Dụng Khác', [
-            ['VXM Store', 'app-vxm', 'vxmstore.apk'],
-			['Liquid Launcher', 'app-liquid', 'liquidlauncher.apk'],
-            ['MiX Silver', 'app-mix', 'mix.apk'],
-            ['Permission Manager by VXM', 'app-permission', 'permission.apk'],
-            ['MStore2', 'app-mstore2', 'mstore.apk'],
-            ['Ferrari Downloader', 'app-ferrari', 'ferrari.apk'],
-            ['Trình duyệt TV Bro', 'app-tvbro', GH + 'tvbro.apk'],
-            ['Trình duyệt Cốc Cốc TV', 'app-coccoc', GH + 'coccoc.apk'],
-            ['Projectivy Launcher', 'app-project', 'project.apk'],
-            ['Cài đặt Android 11', 'app-settings', 'settings.apk'],
-            ['VXM Manager', 'app-manager', 'manager.apk']]]
-    ];
+        
 
     var CAT_ICONS = {
         'cat-hot': ['linear-gradient(135deg,#ff9a2e,#f04800)', '<path d="M12 22c4 0 7-2.7 7-6.8 0-4.2-3.2-6.4-4.2-10.2-2.3 1.6-3.3 3.6-3.3 5.6-1.3-.8-2-2.2-2-3.6C7 9 5 11.6 5 15.2 5 19.3 8 22 12 22z" fill="#fff" stroke="none"/>'],
