@@ -1,7 +1,9 @@
 <html lang="vi"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>KenyVinh Store</title>
+<title>KenyVinh Store | Kho ứng dụng Android TV</title>
+<meta name="description" content="KenyVinh Store - Kho ứng dụng dành cho Android TV: xem phim, truyền hình, YouTube, camera và tiện ích.">
+<meta name="theme-color" content="#0e0c10">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
 <style>
 :root {
@@ -205,6 +207,83 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     .glass, .app-tile { border: 1px solid ButtonText; }
     :focus-visible { outline-color: Highlight; }
 }
+
+/* ---------- Search / introduction ---------- */
+.catalog-tools {
+  max-width: 1500px;
+  margin: clamp(12px, 2vw, 28px) auto clamp(30px, 3.2vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 520px);
+  align-items: end;
+  gap: 14px 36px;
+}
+.catalog-intro { min-width: 0; }
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--orange);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.catalog-intro h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.catalog-intro h1 span { color: var(--orange); }
+.intro-copy { margin: 10px 0 0; color: var(--muted); }
+.search-wrap {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 17px;
+  border: 1px solid #ffffff1c;
+  border-radius: 18px;
+  background: #ffffff0b;
+  box-shadow: inset 0 1px 0 #ffffff0c;
+}
+.search-wrap:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px #ffad7525;
+}
+.search-wrap svg {
+  width: 21px; height: 21px; flex: none;
+  fill: none; stroke: var(--muted); stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.search-wrap input {
+  min-width: 0; width: 100%; border: 0; outline: 0;
+  background: transparent; color: var(--ink);
+  font: inherit; font-size: .96rem;
+}
+.search-wrap input::placeholder { color: #a99fa8; }
+.search-wrap kbd {
+  flex: none; padding: 3px 7px; border: 1px solid #ffffff24;
+  border-radius: 6px; color: var(--muted); font:  .72rem/1.4 inherit;
+}
+.search-status {
+  grid-column: 2; justify-self: end; margin: -6px 2px 0;
+  color: var(--muted); font-size: .82rem;
+}
+.app-tile[hidden], .category-section[hidden] { display: none !important; }
+.app-tile:focus-visible, .glass:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.category-section { max-width: 1500px; margin-left: auto; margin-right: auto; }
+.download-toast { text-align: center; }
+@media (max-width: 760px) {
+  .catalog-tools { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .search-status { grid-column: 1; justify-self: start; margin-top: -10px; }
+  .catalog-intro h1 { font-size: clamp(1.7rem, 8vw, 2.4rem); }
+}
+@media (max-width: 420px) {
+  .search-wrap { min-height: 54px; padding: 0 13px; }
+  .search-wrap kbd { display: none; }
+}
+
 </style>
 </head>
 <body class="">
@@ -268,197 +347,450 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     </button>
   </div>
 </header>
+<main class="layout">
+  <section class="catalog-tools" aria-label="Tìm kiếm ứng dụng">
+    <div class="catalog-intro">
+      <p class="eyebrow">KENYVINH STORE</p>
+      <h1>Khám phá ứng dụng <span>Android TV</span></h1>
+      <p class="intro-copy">Tìm nhanh ứng dụng yêu thích và tải về cho thiết bị của bạn.</p>
+    </div>
+    <label class="search-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+      <input id="app-search" type="search" placeholder="Tìm ứng dụng, ví dụ: YouTube, phim, camera..." autocomplete="off" aria-label="Tìm ứng dụng">
+      <kbd>ESC</kbd>
+    </label>
+    <p class="search-status" id="search-status" aria-live="polite">Đang hiển thị toàn bộ ứng dụng</p>
+  </section>
+  <div id="catalog"><section class="category-section" id="cat-hot"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#ff9a2e,#f04800)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.8 0-4.2-3.2-6.4-4.2-10.2-2.3 1.6-3.3 3.6-3.3 5.6-1.3-.8-2-2.2-2-3.6C7 9 5 11.6 5 15.2 5 19.3 8 22 12 22z" fill="#fff" stroke="none"></path></svg></span>Ứng Dụng Hot</h2><div class="grid"><a class="app-tile" href="app/vietmitv.apk" download="VietMITV.apk" aria-label="Tải về VietMITV"><img class="app-icon" src="icons/app-vietmitv.png" alt="" loading="lazy"><span class="title-app">VietMITV</span><span class="download-count">42.449 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/getout.apk" download="getout.apk" aria-label="Tải về Get Out"><img class="app-icon" src="icons/app-get-out.png" alt="" loading="lazy"><span class="title-app">Get Out</span><span class="download-count">36.323 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/phim4k.apk" download="phim4k.apk" aria-label="Tải về Phim4K"><img class="app-icon" src="icons/app-phim4k.png" alt="" loading="lazy"><span class="title-app">Phim4K</span><span class="download-count">28.466 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/chophim.apk" download="chophim.apk" aria-label="Tải về Chợ Phim"><img class="app-icon" src="icons/app-chophim.png" alt="" loading="lazy"><span class="title-app">Chợ Phim</span><span class="download-count">17.731 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/vxmstore.apk" download="vxmstore.apk" aria-label="Tải về VXM Store"><img class="app-icon" src="icons/app-vxm.png" alt="" loading="lazy"><span class="title-app">VXM Store</span><span class="download-count">17.042 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/ytb2.apk" download="ytb2.apk" aria-label="Tải về YouTube Tizen"><img class="app-icon" src="icons/app-googletv-ytb.png" alt="" loading="lazy"><span class="title-app">YouTube Tizen</span><span class="download-count">16.069 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/quantv.apk" download="quantv.apk" aria-label="Tải về QuanTV"><img class="app-icon" src="icons/app-quantv.png" alt="" loading="lazy"><span class="title-app">QuanTV</span><span class="download-count">12.978 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/vietplaytv.apk" download="vietplaytv.apk" aria-label="Tải về VietPlayTV"><img class="app-icon" src="icons/app-vietplaytv.png" alt="" loading="lazy"><span class="title-app">VietPlayTV</span><span class="download-count">11.018 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-youtube"><h2 class="category-title"><span class="cat-ico" style="background:#ff0033"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="#fff" stroke="none"></rect><path d="M10 9v6l5-3z" fill="#ff0033" stroke="none"></path></svg></span>YouTube</h2><div class="grid"><a class="app-tile" href="app/ytb.apk" download="ytb.apk" aria-label="Tải về YouTubeTV Nội Địa"><img class="app-icon" src="icons/app-ytb.png" alt="" loading="lazy"><span class="title-app">YouTubeTV Nội Địa</span><span class="download-count">8.621 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/ytb2.apk" download="ytb2.apk" aria-label="Tải về YouTube Tizen"><img class="app-icon" src="icons/app-googletv-ytb.png" alt="" loading="lazy"><span class="title-app">YouTube Tizen</span><span class="download-count">16.069 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/karaoke.apk" download="karaoke.apk" aria-label="Tải về VXM Karaoke"><img class="app-icon" src="icons/app-karaoke.png" alt="" loading="lazy"><span class="title-app">VXM Karaoke</span><span class="download-count">1.368 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/tizen.apk" download="tizen.apk" aria-label="Tải về YouTube Fix RAM Yếu"><img class="app-icon" src="icons/app-googletv-ytb.png" alt="" loading="lazy"><span class="title-app">YouTube Fix RAM Yếu</span><span class="download-count">1.643 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/smarttube.apk" download="smarttube.apk" aria-label="Tải về SmartTube Stable"><img class="app-icon" src="icons/app-smarttube.png" alt="" loading="lazy"><span class="title-app">SmartTube Stable</span><span class="download-count">6.590 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/tiktok.apk" download="tiktok.apk" aria-label="Tải về TikTok Lite"><img class="app-icon" src="icons/app-tiktok-lite.png" alt="" loading="lazy"><span class="title-app">TikTok Lite</span><span class="download-count">5.374 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-phim"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#8b5cf6,#5b21b6)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"></path></svg></span>Xem Phim</h2><div class="grid"><a class="app-tile" href="app/ximaofilm.apk" download="ximaofilm.apk" aria-label="Tải về Ximao Film"><img class="app-icon" src="icons/app-ximaofilm.png" alt="" loading="lazy"><span class="title-app">Ximao Film</span><span class="download-count">2.059 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/phim4k.apk" download="phim4k.apk" aria-label="Tải về Phim4K"><img class="app-icon" src="icons/app-phim4k.png" alt="" loading="lazy"><span class="title-app">Phim4K</span><span class="download-count">28.466 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/chophim.apk" download="chophim.apk" aria-label="Tải về Chợ Phim"><img class="app-icon" src="icons/app-chophim.png" alt="" loading="lazy"><span class="title-app">Chợ Phim</span><span class="download-count">17.731 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/cinema.apk" download="cinema.apk" aria-label="Tải về Cinema AI"><img class="app-icon" src="icons/app-cinema.png" alt="" loading="lazy"><span class="title-app">Cinema AI</span><span class="download-count">1.137 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/NVC.apk" download="NVC.apk" aria-label="Tải về NVC Phim"><img class="app-icon" src="icons/app-NVC.png" alt="" loading="lazy"><span class="title-app">NVC Phim</span><span class="download-count">5.009 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/sgphim.apk" download="sgphim.apk" aria-label="Tải về Sài Gòn Phim"><img class="app-icon" src="icons/app-saigonphim.png" alt="" loading="lazy"><span class="title-app">Sài Gòn Phim</span><span class="download-count">4.478 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/rapphim.apk" download="rapphim.apk" aria-label="Tải về Rạp Phim"><img class="app-icon" src="icons/app-rapphim.png" alt="" loading="lazy"><span class="title-app">Rạp Phim</span><span class="download-count">7.355 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/netflix.apk" download="netflix.apk" aria-label="Tải về Netflix (Yêu cầu dùng chuột)"><img class="app-icon" src="icons/app-netflix.png" alt="" loading="lazy"><span class="title-app">Netflix (Yêu cầu dùng chuột)</span><span class="download-count">2.106 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/hbomax.apk" download="hbomax.apk" aria-label="Tải về HBO Max"><img class="app-icon" src="icons/app-hbomax.png" alt="" loading="lazy"><span class="title-app">HBO Max</span><span class="download-count">3.423 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-tv"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#22c3ee,#0369a1)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2"></rect><path d="M8 3l4 4 4-4"></path></svg></span>Truyền Hình</h2><div class="grid"><a class="app-tile" href="app/vietmitv.apk" download="vietmitv.apk" aria-label="Tải về VietMITV"><img class="app-icon" src="icons/app-vietmitv.png" alt="" loading="lazy"><span class="title-app">VietMITV</span><span class="download-count">42.449 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/quantv.apk" download="quantv.apk" aria-label="Tải về QuanTV"><img class="app-icon" src="icons/app-quantv.png" alt="" loading="lazy"><span class="title-app">QuanTV</span><span class="download-count">12.978 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/vietplaytv.apk" download="vietplaytv.apk" aria-label="Tải về VietPlayTV"><img class="app-icon" src="icons/app-vietplaytv.png" alt="" loading="lazy"><span class="title-app">VietPlayTV</span><span class="download-count">11.018 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/vapp.apk" download="vapp.apk" aria-label="Tải về VAppTV"><img class="app-icon" src="icons/app-vapptv.png" alt="" loading="lazy"><span class="title-app">VAppTV</span><span class="download-count">3.772 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/fptplay14.apk" download="fptplay14.apk" aria-label="Tải về FPT Play"><img class="app-icon" src="icons/app-fptplay.png" alt="" loading="lazy"><span class="title-app">FPT Play</span><span class="download-count">946 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/tv360.apk" download="tv360.apk" aria-label="Tải về TV360"><img class="app-icon" src="icons/app-tv360.png" alt="" loading="lazy"><span class="title-app">TV360</span><span class="download-count">2.119 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/vtvgo.apk" download="vtvgo.apk" aria-label="Tải về VTV Go"><img class="app-icon" src="icons/app-vtvgo.png" alt="" loading="lazy"><span class="title-app">VTV Go</span><span class="download-count">2.891 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/vtvprime.apk" download="vtvprime.apk" aria-label="Tải về VTV Prime"><img class="app-icon" src="icons/app-vtvprime.png" alt="" loading="lazy"><span class="title-app">VTV Prime</span><span class="download-count">1.231 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/mytv.apk" download="mytv.apk" aria-label="Tải về MyTV"><img class="app-icon" src="icons/app-mytv.png" alt="" loading="lazy"><span class="title-app">MyTV</span><span class="download-count">1.120 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/luxubu.apk" download="luxubu.apk" aria-label="Tải về LuXuBu-TV"><img class="app-icon" src="icons/app-luxubu.png" alt="" loading="lazy"><span class="title-app">LuXuBu-TV</span><span class="download-count">1.284 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/sportstream.apk" download="sportstream.apk" aria-label="Tải về Sport Stream"><img class="app-icon" src="icons/app-sport-stream.png" alt="" loading="lazy"><span class="title-app">Sport Stream</span><span class="download-count">5.096 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/getout.apk" download="getout.apk" aria-label="Tải về Get Out"><img class="app-icon" src="icons/app-get-out.png" alt="" loading="lazy"><span class="title-app">Get Out</span><span class="download-count">36.323 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-dieukhien"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#34d399,#047857)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span>Trợ Lý Giọng Nói</h2><div class="grid"><a class="app-tile" href="app/mapvoice.apk" download="mapvoice.apk" aria-label="Tải về MapVoice"><img class="app-icon" src="icons/app-mapvoice.png" alt="" loading="lazy"><span class="title-app">MapVoice</span><span class="download-count">927 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/supervoice.apk" download="supervoice.apk" aria-label="Tải về Super Voice"><img class="app-icon" src="icons/app-supervoice.png" alt="" loading="lazy"><span class="title-app">Super Voice</span><span class="download-count">1.762 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/voice.apk" download="voice.apk" aria-label="Tải về Google Voice"><img class="app-icon" src="icons/app-voice.png" alt="" loading="lazy"><span class="title-app">Google Voice</span><span class="download-count">875 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/kiki.apk" download="kiki.apk" aria-label="Tải về Giọng nói Kiki"><img class="app-icon" src="icons/app-kiki.png" alt="" loading="lazy"><span class="title-app">Giọng nói Kiki</span><span class="download-count">953 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-camera"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#f87171,#b91c1c)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3l2-3h8l2 3h3v12H3z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>Camera An Ninh</h2><div class="grid"><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/imou.apk" download="imou.apk" aria-label="Tải về Imou Camera"><img class="app-icon" src="icons/app-imou.png" alt="" loading="lazy"><span class="title-app">Imou Camera</span><span class="download-count">922 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/yoosee.apk" download="yoosee.apk" aria-label="Tải về Yoosee Camera"><img class="app-icon" src="icons/app-yoosee.png" alt="" loading="lazy"><span class="title-app">Yoosee Camera</span><span class="download-count">878 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/ezviz.apk" download="ezviz.apk" aria-label="Tải về EZVIZ Camera"><img class="app-icon" src="icons/app-ezviz.png" alt="" loading="lazy"><span class="title-app">EZVIZ Camera</span><span class="download-count">686 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/hik.apk" download="hik.apk" aria-label="Tải về HIK Camera"><img class="app-icon" src="icons/app-hik.png" alt="" loading="lazy"><span class="title-app">HIK Camera</span><span class="download-count">318 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-khac"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#94a3b8,#475569)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg></span>Ứng Dụng Khác</h2><div class="grid"><a class="app-tile" href="app/vxmstore.apk" download="vxmstore.apk" aria-label="Tải về VXM Store"><img class="app-icon" src="icons/app-vxm.png" alt="" loading="lazy"><span class="title-app">VXM Store</span><span class="download-count">17.042 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/liquidlauncher.apk" download="liquidlauncher.apk" aria-label="Tải về Liquid Launcher"><img class="app-icon" src="icons/app-liquid.png" alt="" loading="lazy"><span class="title-app">Liquid Launcher</span><span class="download-count">69 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/mix.apk" download="mix.apk" aria-label="Tải về MiX Silver"><img class="app-icon" src="icons/app-mix.png" alt="" loading="lazy"><span class="title-app">MiX Silver</span><span class="download-count">398 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/permission.apk" download="permission.apk" aria-label="Tải về Permission Manager by VXM"><img class="app-icon" src="icons/app-permission.png" alt="" loading="lazy"><span class="title-app">Permission Manager by VXM</span><span class="download-count">151 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/mstore.apk" download="mstore.apk" aria-label="Tải về MStore2"><img class="app-icon" src="icons/app-mstore2.png" alt="" loading="lazy"><span class="title-app">MStore2</span><span class="download-count">4.574 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/ferrari.apk" download="ferrari.apk" aria-label="Tải về Ferrari Downloader"><img class="app-icon" src="icons/app-ferrari.png" alt="" loading="lazy"><span class="title-app">Ferrari Downloader</span><span class="download-count">1.839 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/tvbro.apk" download="tvbro.apk" aria-label="Tải về Trình duyệt TV Bro"><img class="app-icon" src="icons/app-tvbro.png" alt="" loading="lazy"><span class="title-app">Trình duyệt TV Bro</span><span class="download-count">1.004 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/coccoc.apk" download="coccoc.apk" aria-label="Tải về Trình duyệt Cốc Cốc TV"><img class="app-icon" src="icons/app-coccoc.png" alt="" loading="lazy"><span class="title-app">Trình duyệt Cốc Cốc TV</span><span class="download-count">2.677 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/project.apk" download="project.apk" aria-label="Tải về Projectivy Launcher"><img class="app-icon" src="icons/app-project.png" alt="" loading="lazy"><span class="title-app">Projectivy Launcher</span><span class="download-count">8.799 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/settings.apk" download="settings.apk" aria-label="Tải về Cài đặt Android 11"><img class="app-icon" src="icons/app-settings.png" alt="" loading="lazy"><span class="title-app">Cài đặt Android 11</span><span class="download-count">707 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="app/manager.apk" download="manager.apk" aria-label="Tải về VXM Manager"><img class="app-icon" src="icons/app-manager.png" alt="" loading="lazy"><span class="title-app">VXM Manager</span><span class="download-count">1.254 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section></div>
+</main>
 
-<main class="layout" id="catalog"><section class="category-section" id="cat-hot"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#ff9a2e,#f04800)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.8 0-4.2-3.2-6.4-4.2-10.2-2.3 1.6-3.3 3.6-3.3 5.6-1.3-.8-2-2.2-2-3.6C7 9 5 11.6 5 15.2 5 19.3 8 22 12 22z" fill="#fff" stroke="none"></path></svg></span>Ứng Dụng Hot</h2><div class="grid"><a class="app-tile" href="https://ximaotv.github.io/app/vietmitv.apk" download="VietMITV.apk" aria-label="Tải về VietMITV"><img class="app-icon" src="icons/app-vietmitv.png" alt="" loading="lazy"><span class="title-app">VietMITV</span><span class="download-count">42.449 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/getout.apk" download="getout.apk" aria-label="Tải về Get Out"><img class="app-icon" src="icons/app-get-out.png" alt="" loading="lazy"><span class="title-app">Get Out</span><span class="download-count">36.323 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/phim4k.apk" download="phim4k.apk" aria-label="Tải về Phim4K"><img class="app-icon" src="icons/app-phim4k.png" alt="" loading="lazy"><span class="title-app">Phim4K</span><span class="download-count">28.466 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/chophim.apk" download="chophim.apk" aria-label="Tải về Chợ Phim"><img class="app-icon" src="icons/app-chophim.png" alt="" loading="lazy"><span class="title-app">Chợ Phim</span><span class="download-count">17.731 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/vxmstore.apk" download="vxmstore.apk" aria-label="Tải về VXM Store"><img class="app-icon" src="icons/app-vxm.png" alt="" loading="lazy"><span class="title-app">VXM Store</span><span class="download-count">17.042 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/ytb2.apk" download="ytb2.apk" aria-label="Tải về YouTube Tizen"><img class="app-icon" src="icons/app-googletv-ytb.png" alt="" loading="lazy"><span class="title-app">YouTube Tizen</span><span class="download-count">16.069 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/quantv.apk" download="quantv.apk" aria-label="Tải về QuanTV"><img class="app-icon" src="icons/app-quantv.png" alt="" loading="lazy"><span class="title-app">QuanTV</span><span class="download-count">12.978 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/vietplaytv.apk" download="vietplaytv.apk" aria-label="Tải về VietPlayTV"><img class="app-icon" src="icons/app-vietplaytv.png" alt="" loading="lazy"><span class="title-app">VietPlayTV</span><span class="download-count">11.018 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-youtube"><h2 class="category-title"><span class="cat-ico" style="background:#ff0033"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="#fff" stroke="none"></rect><path d="M10 9v6l5-3z" fill="#ff0033" stroke="none"></path></svg></span>YouTube</h2><div class="grid"><a class="app-tile" href="https://ximaotv.github.io/app/ytb.apk" download="ytb.apk" aria-label="Tải về YouTubeTV Nội Địa"><img class="app-icon" src="icons/app-ytb.png" alt="" loading="lazy"><span class="title-app">YouTubeTV Nội Địa</span><span class="download-count">8.621 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/ytb2.apk" download="ytb2.apk" aria-label="Tải về YouTube Tizen"><img class="app-icon" src="icons/app-googletv-ytb.png" alt="" loading="lazy"><span class="title-app">YouTube Tizen</span><span class="download-count">16.069 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/karaoke.apk" download="karaoke.apk" aria-label="Tải về VXM Karaoke"><img class="app-icon" src="icons/app-karaoke.png" alt="" loading="lazy"><span class="title-app">VXM Karaoke</span><span class="download-count">1.368 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/tizen.apk" download="tizen.apk" aria-label="Tải về YouTube Fix RAM Yếu"><img class="app-icon" src="icons/app-googletv-ytb.png" alt="" loading="lazy"><span class="title-app">YouTube Fix RAM Yếu</span><span class="download-count">1.643 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/smarttube.apk" download="smarttube.apk" aria-label="Tải về SmartTube Stable"><img class="app-icon" src="icons/app-smarttube.png" alt="" loading="lazy"><span class="title-app">SmartTube Stable</span><span class="download-count">6.590 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/tiktok.apk" download="tiktok.apk" aria-label="Tải về TikTok Lite"><img class="app-icon" src="icons/app-tiktok-lite.png" alt="" loading="lazy"><span class="title-app">TikTok Lite</span><span class="download-count">5.374 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-phim"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#8b5cf6,#5b21b6)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"></path></svg></span>Xem Phim</h2><div class="grid"><a class="app-tile" href="https://ximaotv.github.io/app/ximaofilm.apk" download="ximaofilm.apk" aria-label="Tải về Ximao Film"><img class="app-icon" src="icons/app-ximaofilm.png" alt="" loading="lazy"><span class="title-app">Ximao Film</span><span class="download-count">2.059 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/phim4k.apk" download="phim4k.apk" aria-label="Tải về Phim4K"><img class="app-icon" src="icons/app-phim4k.png" alt="" loading="lazy"><span class="title-app">Phim4K</span><span class="download-count">28.466 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/chophim.apk" download="chophim.apk" aria-label="Tải về Chợ Phim"><img class="app-icon" src="icons/app-chophim.png" alt="" loading="lazy"><span class="title-app">Chợ Phim</span><span class="download-count">17.731 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/cinema.apk" download="cinema.apk" aria-label="Tải về Cinema AI"><img class="app-icon" src="icons/app-cinema.png" alt="" loading="lazy"><span class="title-app">Cinema AI</span><span class="download-count">1.137 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/NVC.apk" download="NVC.apk" aria-label="Tải về NVC Phim"><img class="app-icon" src="icons/app-NVC.png" alt="" loading="lazy"><span class="title-app">NVC Phim</span><span class="download-count">5.009 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/sgphim.apk" download="sgphim.apk" aria-label="Tải về Sài Gòn Phim"><img class="app-icon" src="icons/app-saigonphim.png" alt="" loading="lazy"><span class="title-app">Sài Gòn Phim</span><span class="download-count">4.478 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/rapphim.apk" download="rapphim.apk" aria-label="Tải về Rạp Phim"><img class="app-icon" src="icons/app-rapphim.png" alt="" loading="lazy"><span class="title-app">Rạp Phim</span><span class="download-count">7.355 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/netflix.apk" download="netflix.apk" aria-label="Tải về Netflix (Yêu cầu dùng chuột)"><img class="app-icon" src="icons/app-netflix.png" alt="" loading="lazy"><span class="title-app">Netflix (Yêu cầu dùng chuột)</span><span class="download-count">2.106 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/hbomax.apk" download="hbomax.apk" aria-label="Tải về HBO Max"><img class="app-icon" src="icons/app-hbomax.png" alt="" loading="lazy"><span class="title-app">HBO Max</span><span class="download-count">3.423 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-tv"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#22c3ee,#0369a1)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2"></rect><path d="M8 3l4 4 4-4"></path></svg></span>Truyền Hình</h2><div class="grid"><a class="app-tile" href="https://ximaotv.github.io/app/vietmitv.apk" download="vietmitv.apk" aria-label="Tải về VietMITV"><img class="app-icon" src="https://ximaotv.github.io/app/icons/app-vietmitv.png" alt="" loading="lazy"><span class="title-app">VietMITV</span><span class="download-count">42.449 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/quantv.apk" download="quantv.apk" aria-label="Tải về QuanTV"><img class="app-icon" src="icons/app-quantv.png" alt="" loading="lazy"><span class="title-app">QuanTV</span><span class="download-count">12.978 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/vietplaytv.apk" download="vietplaytv.apk" aria-label="Tải về VietPlayTV"><img class="app-icon" src="icons/app-vietplaytv.png" alt="" loading="lazy"><span class="title-app">VietPlayTV</span><span class="download-count">11.018 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/vapp.apk" download="vapp.apk" aria-label="Tải về VAppTV"><img class="app-icon" src="icons/app-vapptv.png" alt="" loading="lazy"><span class="title-app">VAppTV</span><span class="download-count">3.772 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/fptplay14.apk" download="fptplay14.apk" aria-label="Tải về FPT Play"><img class="app-icon" src="icons/app-fptplay.png" alt="" loading="lazy"><span class="title-app">FPT Play</span><span class="download-count">946 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/tv360.apk" download="tv360.apk" aria-label="Tải về TV360"><img class="app-icon" src="icons/app-tv360.png" alt="" loading="lazy"><span class="title-app">TV360</span><span class="download-count">2.119 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/vtvgo.apk" download="vtvgo.apk" aria-label="Tải về VTV Go"><img class="app-icon" src="icons/app-vtvgo.png" alt="" loading="lazy"><span class="title-app">VTV Go</span><span class="download-count">2.891 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/vtvprime.apk" download="vtvprime.apk" aria-label="Tải về VTV Prime"><img class="app-icon" src="icons/app-vtvprime.png" alt="" loading="lazy"><span class="title-app">VTV Prime</span><span class="download-count">1.231 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/mytv.apk" download="mytv.apk" aria-label="Tải về MyTV"><img class="app-icon" src="icons/app-mytv.png" alt="" loading="lazy"><span class="title-app">MyTV</span><span class="download-count">1.120 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/luxubu.apk" download="luxubu.apk" aria-label="Tải về LuXuBu-TV"><img class="app-icon" src="icons/app-luxubu.png" alt="" loading="lazy"><span class="title-app">LuXuBu-TV</span><span class="download-count">1.284 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/sportstream.apk" download="sportstream.apk" aria-label="Tải về Sport Stream"><img class="app-icon" src="icons/app-sport-stream.png" alt="" loading="lazy"><span class="title-app">Sport Stream</span><span class="download-count">5.096 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/getout.apk" download="getout.apk" aria-label="Tải về Get Out"><img class="app-icon" src="icons/app-get-out.png" alt="" loading="lazy"><span class="title-app">Get Out</span><span class="download-count">36.323 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-dieukhien"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#34d399,#047857)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span>Trợ Lý Giọng Nói</h2><div class="grid"><a class="app-tile" href="https://ximaotv.github.io/app/mapvoice.apk" download="mapvoice.apk" aria-label="Tải về MapVoice"><img class="app-icon" src="icons/app-mapvoice.png" alt="" loading="lazy"><span class="title-app">MapVoice</span><span class="download-count">927 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/supervoice.apk" download="supervoice.apk" aria-label="Tải về Super Voice"><img class="app-icon" src="icons/app-supervoice.png" alt="" loading="lazy"><span class="title-app">Super Voice</span><span class="download-count">1.762 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/voice.apk" download="voice.apk" aria-label="Tải về Google Voice"><img class="app-icon" src="icons/app-voice.png" alt="" loading="lazy"><span class="title-app">Google Voice</span><span class="download-count">875 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/kiki.apk" download="kiki.apk" aria-label="Tải về Giọng nói Kiki"><img class="app-icon" src="icons/app-kiki.png" alt="" loading="lazy"><span class="title-app">Giọng nói Kiki</span><span class="download-count">953 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-camera"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#f87171,#b91c1c)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3l2-3h8l2 3h3v12H3z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>Camera An Ninh</h2><div class="grid"><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/imou.apk" download="imou.apk" aria-label="Tải về Imou Camera"><img class="app-icon" src="icons/app-imou.png" alt="" loading="lazy"><span class="title-app">Imou Camera</span><span class="download-count">922 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/yoosee.apk" download="yoosee.apk" aria-label="Tải về Yoosee Camera"><img class="app-icon" src="icons/app-yoosee.png" alt="" loading="lazy"><span class="title-app">Yoosee Camera</span><span class="download-count">878 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/ezviz.apk" download="ezviz.apk" aria-label="Tải về EZVIZ Camera"><img class="app-icon" src="icons/app-ezviz.png" alt="" loading="lazy"><span class="title-app">EZVIZ Camera</span><span class="download-count">686 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/hik.apk" download="hik.apk" aria-label="Tải về HIK Camera"><img class="app-icon" src="icons/app-hik.png" alt="" loading="lazy"><span class="title-app">HIK Camera</span><span class="download-count">318 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section><section class="category-section" id="cat-khac"><h2 class="category-title"><span class="cat-ico" style="background:linear-gradient(135deg,#94a3b8,#475569)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg></span>Ứng Dụng Khác</h2><div class="grid"><a class="app-tile" href="https://ximaotv.github.io/app/vxmstore.apk" download="vxmstore.apk" aria-label="Tải về VXM Store"><img class="app-icon" src="icons/app-vxm.png" alt="" loading="lazy"><span class="title-app">VXM Store</span><span class="download-count">17.042 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/liquidlauncher.apk" download="liquidlauncher.apk" aria-label="Tải về Liquid Launcher"><img class="app-icon" src="icons/app-liquid.png" alt="" loading="lazy"><span class="title-app">Liquid Launcher</span><span class="download-count">69 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/mix.apk" download="mix.apk" aria-label="Tải về MiX Silver"><img class="app-icon" src="icons/app-mix.png" alt="" loading="lazy"><span class="title-app">MiX Silver</span><span class="download-count">398 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/permission.apk" download="permission.apk" aria-label="Tải về Permission Manager by VXM"><img class="app-icon" src="icons/app-permission.png" alt="" loading="lazy"><span class="title-app">Permission Manager by VXM</span><span class="download-count">151 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/mstore.apk" download="mstore.apk" aria-label="Tải về MStore2"><img class="app-icon" src="icons/app-mstore2.png" alt="" loading="lazy"><span class="title-app">MStore2</span><span class="download-count">4.574 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/ferrari.apk" download="ferrari.apk" aria-label="Tải về Ferrari Downloader"><img class="app-icon" src="icons/app-ferrari.png" alt="" loading="lazy"><span class="title-app">Ferrari Downloader</span><span class="download-count">1.839 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/tvbro.apk" download="tvbro.apk" aria-label="Tải về Trình duyệt TV Bro"><img class="app-icon" src="icons/app-tvbro.png" alt="" loading="lazy"><span class="title-app">Trình duyệt TV Bro</span><span class="download-count">1.004 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://media.githubusercontent.com/media/ximaotv/khoapp/main/coccoc.apk" download="coccoc.apk" aria-label="Tải về Trình duyệt Cốc Cốc TV"><img class="app-icon" src="icons/app-coccoc.png" alt="" loading="lazy"><span class="title-app">Trình duyệt Cốc Cốc TV</span><span class="download-count">2.677 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/project.apk" download="project.apk" aria-label="Tải về Projectivy Launcher"><img class="app-icon" src="icons/app-project.png" alt="" loading="lazy"><span class="title-app">Projectivy Launcher</span><span class="download-count">8.799 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/settings.apk" download="settings.apk" aria-label="Tải về Cài đặt Android 11"><img class="app-icon" src="icons/app-settings.png" alt="" loading="lazy"><span class="title-app">Cài đặt Android 11</span><span class="download-count">707 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a><a class="app-tile" href="https://ximaotv.github.io/app/manager.apk" download="manager.apk" aria-label="Tải về VXM Manager"><img class="app-icon" src="icons/app-manager.png" alt="" loading="lazy"><span class="title-app">VXM Manager</span><span class="download-count">1.254 lượt tải</span><span class="dl-hint">⬇ Bấm để tải</span></a></div></section></main>
 
-
+<!-- ==============================
+     MODAL ỦNG HỘ KENY VINH
+============================== -->
 
 <dialog id="dlg-support" aria-labelledby="t-support">
     <div class="panel glass">
         <h2 id="t-support">Ủng hộ Keny Vinh</h2>
-        <div class="qr"><img src="icons/qr-ungho.png" alt="Mã QR ủng hộ" onerror="this.replaceWith('Đặt ảnh QR vào icons/qr-ungho.png')"></div>
+
+        <div class="qr">
+            <img
+                src="icons/qr-ungho.png"
+                alt="Mã QR ủng hộ Keny Vinh"
+                onerror="this.outerHTML='<span class=&quot;qr-error&quot;>Đặt ảnh QR vào icons/qr-ungho.png</span>'"
+            >
+        </div>
+
         <p>Quét mã bằng app ngân hàng. Cảm ơn bạn đã ủng hộ!</p>
-        <button type="button" class="glass close" data-close="">Đóng</button>
+
+        <button type="button" class="glass close" data-close>
+            Đóng
+        </button>
     </div>
 </dialog>
 
+
+<!-- ==============================
+     MODAL LIÊN HỆ HỖ TRỢ
+============================== -->
+
 <dialog id="dlg-contact" aria-labelledby="t-contact">
     <div class="panel glass">
+
         <h2 id="t-contact">Liên hệ hỗ trợ cài đặt</h2>
+
         <p>Quét mã bằng điện thoại để mở Zalo / Facebook</p>
+
         <div class="contact-list">
+
+            <!-- ĐIỆN THOẠI -->
             <div class="contact">
-                <svg class="brand-ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#34c759"></rect><path fill="#fff" d="M18.6 12.4c-.6-1.3-2-1.9-3.3-1.4l-2.8 1c-1.3.5-2.1 1.8-2 3.2.5 6.6 3.3 12.8 8 17.5s10.9 7.5 17.5 8c1.4.1 2.7-.7 3.2-2l1-2.8c.5-1.3-.1-2.7-1.4-3.3l-4.7-2.2c-1.1-.5-2.4-.2-3.2.7l-1.7 2c-3.6-1.7-6.6-4.7-8.3-8.3l2-1.7c.9-.8 1.2-2.1.7-3.2l-2.2-4.7z"></path></svg>
-                <div><b>Điện thoại</b><span>0868.256.779</span></div></div>
+
+                <svg class="brand-ico"
+                     viewBox="0 0 48 48"
+                     aria-hidden="true">
+
+                    <rect width="48" height="48"
+                          rx="12" fill="#34c759"/>
+
+                    <path fill="#fff"
+                          d="M18.6 12.4c-.6-1.3-2-1.9-3.3-1.4l-2.8 1c-1.3.5-2.1 1.8-2 3.2.5 6.6 3.3 12.8 8 17.5s10.9 7.5 17.5 8c1.4.1 2.7-.7 3.2-2l1-2.8c.5-1.3-.1-2.7-1.4-3.3l-4.7-2.2c-1.1-.5-2.4-.2-3.2.7l-1.7 2c-3.6-1.7-6.6-4.7-8.3-8.3l2-1.7c.9-.8 1.2-2.1.7-3.2l-2.2-4.7z"/>
+
+                </svg>
+
+                <div>
+                    <b>Điện thoại</b>
+                    <span>0868.256.779</span>
+                </div>
+
+            </div>
+
+
+            <!-- ZALO -->
             <div class="contact">
-                <svg class="brand-ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0068ff"></rect><path fill="#fff" d="M24 8C14.1 8 6 14.6 6 22.8c0 4.6 2.6 8.8 6.6 11.5L11 40.5l7.1-3.7c1.9.5 3.9.8 5.9.8 9.9 0 18-6.6 18-14.8S33.9 8 24 8z"></path><text x="24" y="27.6" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="10.5" fill="#0068ff">Zalo</text></svg>
-                <div><b>Zalo</b><span>0868.256.779</span></div><img class="contact-qr" src="icons/qr-zalo.png" alt="Mã QR Zalo"></div>
+
+                <svg class="brand-ico"
+                     viewBox="0 0 48 48"
+                     aria-hidden="true">
+
+                    <rect width="48" height="48"
+                          rx="12" fill="#0068ff"/>
+
+                    <path fill="#fff"
+                          d="M24 8C14.1 8 6 14.6 6 22.8c0 4.6 2.6 8.8 6.6 11.5L11 40.5l7.1-3.7c1.9.5 3.9.8 5.9.8 9.9 0 18-6.6 18-14.8S33.9 8 24 8z"/>
+
+                    <text x="24" y="27.6"
+                          text-anchor="middle"
+                          font-family="Arial, sans-serif"
+                          font-weight="700"
+                          font-size="10.5"
+                          fill="#0068ff">Zalo</text>
+
+                </svg>
+
+                <div>
+                    <b>Zalo</b>
+                    <span>0868.256.779</span>
+                </div>
+
+                <img
+                    class="contact-qr"
+                    src="icons/qr-zalo.png"
+                    alt="Mã QR Zalo"
+                    loading="lazy"
+                >
+
+            </div>
+
+
+            <!-- FACEBOOK -->
             <div class="contact">
-                <svg class="brand-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#0866ff"></circle><path fill="#fff" d="M26.6 48V31h5.4l.9-6.6h-6.3v-4.2c0-1.9.5-3.2 3.3-3.2h3.3v-5.9c-.6-.1-2.6-.3-4.9-.3-4.8 0-8.1 2.9-8.1 8.4v5.2h-5.4V31h5.4v17z"></path></svg>
-                <div><b>Facebook</b><span>fb.com/Kenyvinh</span></div><img class="contact-qr" src="icons/qr-fb.png" alt="Mã QR Facebook"></div>
+
+                <svg class="brand-ico"
+                     viewBox="0 0 48 48"
+                     aria-hidden="true">
+
+                    <circle cx="24" cy="24"
+                            r="24" fill="#0866ff"/>
+
+                    <path fill="#fff"
+                          d="M26.6 48V31h5.4l.9-6.6h-6.3v-4.2c0-1.9.5-3.2 3.3-3.2h3.3v-5.9c-.6-.1-2.6-.3-4.9-.3-4.8 0-8.1 2.9-8.1 8.4v5.2h-5.4V31h5.4v17z"/>
+
+                </svg>
+
+                <div>
+                    <b>Facebook</b>
+                    <span>fb.com/Kenyvinh</span>
+                </div>
+
+                <img
+                    class="contact-qr"
+                    src="icons/qr-fb.png"
+                    alt="Mã QR Facebook"
+                    loading="lazy"
+                >
+
+            </div>
+
         </div>
-        <button type="button" class="glass close" data-close="">Đóng</button>
+
+        <button type="button" class="glass close" data-close>
+            Đóng
+        </button>
+
     </div>
 </dialog>
+
+
+<!-- ==============================
+     NÚT MỞ HỘP THOẠI
+     Có thể đặt tại vị trí mong muốn
+============================== -->
+
+<button type="button" data-open="dlg-support">
+    Ủng hộ Keny Vinh
+</button>
+
+<button type="button" data-open="dlg-contact">
+    Liên hệ hỗ trợ
+</button>
+
+
+<!-- ==============================
+     JAVASCRIPT ĐIỀU KHIỂN MODAL
+============================== -->
+
+<script>
+(() => {
+    "use strict";
+
+    const dialogs = document.querySelectorAll("dialog");
+
+    // MỞ HỘP THOẠI
+    document.querySelectorAll("[data-open]").forEach(button => {
+        button.addEventListener("click", () => {
+            const id = button.dataset.open;
+            const dialog = document.getElementById(id);
+
+            if (dialog && !dialog.open) {
+                dialog.showModal();
+            }
+        });
+    });
+
+    // ĐÓNG HỘP THOẠI
+    dialogs.forEach(dialog => {
+
+        dialog.querySelectorAll("[data-close]").forEach(button => {
+            button.addEventListener("click", () => {
+                dialog.close();
+            });
+        });
+
+        // Nhấn ra ngoài để đóng
+        dialog.addEventListener("click", event => {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
+
+    });
+
+})();
+</script>
 
 <div class="download-toast glass" role="status" id="download-toast" hidden="">Đang tải VTV Prime…</div>
 
 <script>
-(function () {
-    var GH = 'https://media.githubusercontent.com/media/ximaotv/khoapp/main/';
-    var CATS = [
-        
+(() => {
+  "use strict";
 
-    var CAT_ICONS = {
-        'cat-hot': ['linear-gradient(135deg,#ff9a2e,#f04800)', '<path d="M12 22c4 0 7-2.7 7-6.8 0-4.2-3.2-6.4-4.2-10.2-2.3 1.6-3.3 3.6-3.3 5.6-1.3-.8-2-2.2-2-3.6C7 9 5 11.6 5 15.2 5 19.3 8 22 12 22z" fill="#fff" stroke="none"/>'],
-        'cat-youtube': ['#ff0033', '<rect x="2.5" y="5" width="19" height="14" rx="4" fill="#fff" stroke="none"/><path d="M10 9v6l5-3z" fill="#ff0033" stroke="none"/>'],
-        'cat-phim': ['linear-gradient(135deg,#8b5cf6,#5b21b6)', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>'],
-        'cat-tv': ['linear-gradient(135deg,#22c3ee,#0369a1)', '<rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 3l4 4 4-4"/>'],
-        'cat-dieukhien': ['linear-gradient(135deg,#34d399,#047857)', '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'],
-        'cat-camera': ['linear-gradient(135deg,#f87171,#b91c1c)', '<path d="M3 7h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="3.5"/>'],
-        'cat-khac': ['linear-gradient(135deg,#94a3b8,#475569)', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>']
-    };
-    var API = 'https://viet-xiaomi-tv-download.viet-ng228.workers.dev/app-downloads';
-    var DEDUPE_TIME = 30 * 60 * 1000, REQUEST_TIMEOUT = 6000, HOT_COUNT = 8;
-    var fmt = new Intl.NumberFormat('vi-VN');
-    var store = {
-        get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-        set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-    };
-    var visitorId = store.get('ximaotv-download-visitor');
-    if (!visitorId) { visitorId = uuid(); store.set('ximaotv-download-visitor', visitorId); }
+  const API = "https://viet-xiaomi-tv-download.viet-ng228.workers.dev/app-downloads";
+  const catalog = document.getElementById("catalog");
+  const search = document.getElementById("app-search");
+  const status = document.getElementById("search-status");
+  const toast = document.getElementById("download-toast");
+  const numberFormat = new Intl.NumberFormat("vi-VN");
+  const requestTimeout = 6500;
+  const dedupeWindow = 30 * 60 * 1000;
+  let toastTimer;
 
-    var catalog = document.getElementById('catalog');
-    var toast = document.getElementById('download-toast');
-    var toastTimer;
-    var entries = [];
+  const safeStorage = {
+    get(key) { try { return localStorage.getItem(key); } catch (_) { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch (_) {} }
+  };
 
-    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-
-    function makeTile(app) {
-        var url = new URL(app[2], location.href);
-        var file = decodeURIComponent(url.pathname.split('/').pop());
-        var key = file.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        var a = el('a', 'app-tile');
-        a.href = url.href; a.setAttribute('download', file);
-        a.setAttribute('aria-label', 'Tải về ' + app[0]);
-        var img = el('img', 'app-icon'); img.src = 'icons/' + app[1] + '.png'; img.alt = ''; img.loading = 'lazy';
-        var count = el('span', 'download-count', 'Đang tải số lượt...');
-        a.append(img, el('span', 'title-app', app[0]), count, el('span', 'dl-hint', '⬇ Bấm để tải'));
-        return { a: a, key: key, url: url.href, file: file, name: app[0], icon: app[1], count: count, n: 0 };
+  function createId() {
+    if (window.crypto && typeof crypto.randomUUID === "function") {
+      try { return crypto.randomUUID(); } catch (_) {}
     }
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+      const r = Math.random() * 16 | 0;
+      return (c === "x" ? r : (r & 3 | 8)).toString(16);
+    });
+  }
 
-    function section(id, title) {
-        var s = el('section', 'category-section'); s.id = id;
-        var h = el('h2', 'category-title'), ic = CAT_ICONS[id];
-        h.innerHTML = '<span class="cat-ico" style="background:' + ic[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ic[1] + '</svg></span>';
-        h.append(title);
-        s.append(h);
-        var g = el('div', 'grid'); s.append(g);
-        catalog.append(s);
-        return g;
+  let visitorId = safeStorage.get("kenyvinh-download-visitor");
+  if (!visitorId) {
+    visitorId = createId();
+    safeStorage.set("kenyvinh-download-visitor", visitorId);
+  }
+
+  function appKey(anchor) {
+    try {
+      const url = new URL(anchor.href, location.href);
+      const file = decodeURIComponent(url.pathname.split("/").pop() || "");
+      return file.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    } catch (_) {
+      return "";
     }
+  }
 
-    CATS.forEach(function (cat) {
-        var grid = section(cat[0], cat[1]);
-        cat[2].forEach(function (app) {
-            var t = makeTile(app); entries.push(t); grid.append(t.a); bind(t, t.count, t.a);
-        });
+  function fetchWithTimeout(url, options = {}) {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), requestTimeout) : null;
+    if (controller) options.signal = controller.signal;
+    return fetch(url, options).finally(() => {
+      if (timer) clearTimeout(timer);
+    });
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+  }
+
+  // Search all categories without destroying the original catalog or download URLs.
+  const sections = [...catalog.querySelectorAll(".category-section")];
+  const tiles = [...catalog.querySelectorAll(".app-tile")];
+
+  function filterApps() {
+    const query = (search.value || "").trim().toLocaleLowerCase("vi");
+    let visible = 0;
+
+    sections.forEach(section => {
+      let sectionVisible = 0;
+      section.querySelectorAll(".app-tile").forEach(tile => {
+        const name = tile.querySelector(".title-app")?.textContent || "";
+        const matches = !query || name.toLocaleLowerCase("vi").includes(query);
+        tile.hidden = !matches;
+        if (matches) {
+          visible++;
+          sectionVisible++;
+        }
+      });
+      section.hidden = sectionVisible === 0;
     });
 
-    function bind(entry, countEl, tile) {
-        tile.addEventListener('click', function (ev) {
-            ev.preventDefault();
-            var d = document.createElement('a'); d.href = entry.url; d.download = entry.file;
-            document.body.append(d); d.click(); d.remove();
-            toast.textContent = 'Đang tải ' + entry.name + '…';
-            toast.hidden = false; clearTimeout(toastTimer);
-            toastTimer = setTimeout(function () { toast.hidden = true; }, 4000);
+    status.textContent = query
+      ? `Tìm thấy ${numberFormat.format(visible)} ứng dụng phù hợp`
+      : `Đang hiển thị ${numberFormat.format(visible)} mục ứng dụng`;
+  }
 
-            var sk = 'ximaotv-download:' + entry.key;
-            if (Date.now() - Number(store.get(sk) || 0) < DEDUPE_TIME) return;
-            fetchT(API + '/' + entry.key, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ visitorId: visitorId }) })
-                .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-                .then(function (data) {
-                    countEl.textContent = fmt.format(Number(data && data.count) || 0) + ' lượt tải';
-                    store.set(sk, String(Date.now()));
-                }).catch(function () {});
-        });
+  search.addEventListener("input", filterApps);
+  search.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      search.value = "";
+      filterApps();
+      search.blur();
     }
+  });
+  filterApps();
 
-    fetchT(API, {}).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(function (data) {
-            var counts = (data && data.counts) || {};
-            entries.forEach(function (e) { e.n = Number(counts[e.key]) || 0; e.count.textContent = fmt.format(e.n) + ' lượt tải'; });
-            var hot = entries.filter(function (e) { return e.n > 0; }).sort(function (a, b) { return b.n - a.n; }).slice(0, HOT_COUNT);
-            if (!hot.length) return;
-            var grid = section('cat-hot', 'Ứng Dụng Hot');
-            catalog.prepend(grid.parentNode);
-            hot.forEach(function (e) {
-                var t = makeTile([e.name, e.icon, e.url]);
-                t.count.textContent = e.count.textContent; grid.append(t.a); bind(e, t.count, t.a);
-            });
-        })
-        .catch(function () { entries.forEach(function (e) { e.count.textContent = 'Chưa có dữ liệu lượt tải'; }); });
-
-    function fetchT(url, opts) {
-        if (typeof AbortController === 'undefined') return fetch(url, opts);
-        var c = new AbortController(), t = setTimeout(function () { c.abort(); }, REQUEST_TIMEOUT);
-        opts.signal = c.signal;
-        return fetch(url, opts).then(function (r) { clearTimeout(t); return r; },
-                                     function (e) { clearTimeout(t); throw e; });
+  // Refresh download counts from the existing API. If it is unavailable,
+  // the locally displayed catalog remains usable.
+  const uniqueEntries = new Map();
+  tiles.forEach(tile => {
+    const key = appKey(tile);
+    if (key && !uniqueEntries.has(key)) {
+      uniqueEntries.set(key, {
+        key,
+        name: tile.querySelector(".title-app")?.textContent || "Ứng dụng",
+        countNodes: []
+      });
     }
-    function uuid() {
-        if (window.crypto && crypto.randomUUID) { try { return crypto.randomUUID(); } catch (e) {} }
-        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-            var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16);
-        });
-    }
+    if (key) uniqueEntries.get(key).countNodes.push(tile.querySelector(".download-count"));
+  });
 
-    /* D-pad / arrow navigation between tiles (TV remote) */
-    document.addEventListener('keydown', function (ev) {
-        var cur = ev.target.closest && ev.target.closest('.app-tile');
-        var dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
-        if (!cur || !dir || document.querySelector('dialog[open]')) return;
-        var o = cur.getBoundingClientRect(), best = null, bestScore = Infinity;
-        document.querySelectorAll('.app-tile').forEach(function (c) {
-            if (c === cur) return;
-            var r = c.getBoundingClientRect();
-            var dx = (r.left + r.right - o.left - o.right) / 2, dy = (r.top + r.bottom - o.top - o.bottom) / 2;
-            var p = dx * dir[0] + dy * dir[1], cross = Math.abs(dx * dir[1] + dy * dir[0]);
-            if (p <= 8 || (dir[0] && cross > o.height / 2)) return;
-            var s = p + cross * 2; if (s < bestScore) { best = c; bestScore = s; }
-        });
-        if (!best && dir[1] === -1) best = document.querySelector('.action');
-        if (best) { ev.preventDefault(); best.focus(); best.scrollIntoView({ block: 'nearest' }); }
+  fetchWithTimeout(API)
+    .then(response => {
+      if (!response.ok) throw new Error("Không thể tải thống kê");
+      return response.json();
+    })
+    .then(data => {
+      const counts = data && data.counts ? data.counts : {};
+      uniqueEntries.forEach(entry => {
+        const count = numberFormat.format(Number(counts[entry.key]) || 0) + " lượt tải";
+        entry.countNodes.forEach(node => { if (node) node.textContent = count; });
+      });
+    })
+    .catch(() => {
+      // Keep the existing fallback counts in the HTML.
     });
 
-    /* Dialogs */
-    document.querySelectorAll('[data-open]').forEach(function (b) {
-        b.addEventListener('click', function () { document.getElementById(b.dataset.open).showModal(); });
+  // Count a download at most once per app per visitor within the dedupe window.
+  // The browser's normal download behavior is preserved.
+  tiles.forEach(tile => {
+    tile.addEventListener("click", () => {
+      const key = appKey(tile);
+      const entry = uniqueEntries.get(key);
+      const name = tile.querySelector(".title-app")?.textContent || "ứng dụng";
+      showToast(`Đang chuẩn bị tải ${name}…`);
+
+      if (!key || !entry) return;
+      const storageKey = "kenyvinh-download:" + key;
+      const lastCounted = Number(safeStorage.get(storageKey) || 0);
+      if (Date.now() - lastCounted < dedupeWindow) return;
+
+      // Record locally first to avoid duplicate requests from rapid clicks.
+      safeStorage.set(storageKey, String(Date.now()));
+      fetchWithTimeout(API + "/" + encodeURIComponent(key), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visitorId })
+      }).then(response => {
+        if (!response.ok) throw new Error("Không thể cập nhật lượt tải");
+        return response.json();
+      }).then(data => {
+        const count = numberFormat.format(Number(data && data.count) || 0) + " lượt tải";
+        entry.countNodes.forEach(node => { if (node) node.textContent = count; });
+      }).catch(() => {
+        // Download still works even if analytics is unavailable.
+        safeStorage.set(storageKey, "0");
+      });
     });
-    document.querySelectorAll('[data-close]').forEach(function (b) {
-        b.addEventListener('click', function () { b.closest('dialog').close(); });
+  });
+
+  // Dialogs: support click-outside, close buttons, and safe opening.
+  document.querySelectorAll("[data-open]").forEach(button => {
+    button.addEventListener("click", () => {
+      const dialog = document.getElementById(button.dataset.open);
+      if (dialog && typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
     });
-    document.querySelectorAll('dialog').forEach(function (d) {
-        d.addEventListener('click', function (ev) { if (ev.target === d) d.close(); });
+  });
+
+  document.querySelectorAll("[data-close]").forEach(button => {
+    button.addEventListener("click", () => button.closest("dialog")?.close());
+  });
+
+  document.querySelectorAll("dialog").forEach(dialog => {
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+
+  // Keep the header readable while scrolling.
+  const updateScrollState = () => document.body.classList.toggle("scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", updateScrollState, { passive: true });
+  updateScrollState();
+
+  // Fullscreen support is optional and hidden when unavailable.
+  const fullscreenButton = document.getElementById("fullscreen");
+  const root = document.documentElement;
+  if (fullscreenButton) {
+    fullscreenButton.hidden = !(document.fullscreenEnabled && root.requestFullscreen);
+    fullscreenButton.addEventListener("click", () => {
+      const action = document.fullscreenElement
+        ? document.exitFullscreen()
+        : root.requestFullscreen();
+      if (action && typeof action.catch === "function") action.catch(() => {});
+    });
+  }
+
+  // Arrow-key navigation for Android TV remotes and keyboards.
+  document.addEventListener("keydown", event => {
+    const current = event.target.closest?.(".app-tile");
+    const direction = {
+      ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+      ArrowUp: [0, -1], ArrowDown: [0, 1]
+    }[event.key];
+
+    if (!current || !direction || document.querySelector("dialog[open]")) return;
+
+    const origin = current.getBoundingClientRect();
+    let best = null;
+    let bestScore = Infinity;
+
+    document.querySelectorAll(".app-tile:not([hidden])").forEach(candidate => {
+      if (candidate === current) return;
+      const rect = candidate.getBoundingClientRect();
+      const dx = (rect.left + rect.right - origin.left - origin.right) / 2;
+      const dy = (rect.top + rect.bottom - origin.top - origin.bottom) / 2;
+      const primary = dx * direction[0] + dy * direction[1];
+      const cross = Math.abs(dx * direction[1] + dy * direction[0]);
+      if (primary <= 8 || (direction[0] !== 0 && cross > origin.height * 0.65)) return;
+      const score = primary + cross * 2.2;
+      if (score < bestScore) { best = candidate; bestScore = score; }
     });
 
-    /* Adaptive glass tint */
-    function onScroll() { document.body.classList.toggle('scrolled', window.scrollY > 8); }
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-    /* Fullscreen */
-    var fs = document.getElementById('fullscreen'), root = document.documentElement;
-    if (document.fullscreenEnabled && root.requestFullscreen) {
-        fs.hidden = false;
-        fs.addEventListener('click', function () {
-            (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(function () {});
-        });
+    if (best) {
+      event.preventDefault();
+      best.focus();
+      best.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
-
-    var first = catalog.querySelector('.app-tile'); if (first) first.focus({ preventScroll: true });
+  });
 })();
 </script>
 
