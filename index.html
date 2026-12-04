@@ -792,13 +792,11 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     }
   });
 })();
-</script>
-<!-- Nhúng thư viện Firebase -->
 <script type="module">
   import { initializeApp } from "https://gstatic.com";
   import { getFirestore, doc, onSnapshot, updateDoc, increment, setDoc, getDoc } from "https://gstatic.com";
 
-  // 1. Cấu hình Firebase của bạn (Lấy miễn phí tại ://google.com)
+  // 1. DÁN CẤU HÌNH FIREBASE CỦA BẠN VÀO ĐÂY
   const firebaseConfig = {
     apiKey: "API_KEY_CUA_BAN",
     authDomain: "PROJECT_://firebaseapp.com",
@@ -808,36 +806,49 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     appId: "APP_ID"
   };
 
-  // Khởi tạo Firebase
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // Hàm định dạng số có dấu chấm (VD: 42449 -> 42.449)
+  // Hàm định dạng số (VD: 42449 -> 42.449)
   function formatNumber(num) {
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   }
 
-  // 2. Tự động lắng nghe và cập nhật số lượt tải REAL-TIME lên giao diện
-  const appIds = ['vietmitv', 'get-out', 'phim4k', 'chophim']; // Điền danh sách ID các app của bạn
+  // Hàm chuyển chuỗi số có dấu chấm về số nguyên (VD: "42.449" -> 42449)
+  function parseNumber(str) {
+    return parseInt(str.replace(/\./g, ''), 10) || 0;
+  }
 
-  appIds.forEach(appId => {
+  // 2. TỰ ĐỘNG QUÉT TOÀN BỘ APP TRÊN TRANG ĐỂ ĐỒNG BỘ REAL-TIME
+  const allAppCards = document.querySelectorAll('[data-app-id]');
+  const uniqueAppIds = new Set();
+
+  allAppCards.forEach(card => {
+    const id = card.getAttribute('data-app-id');
+    if (id) uniqueAppIds.add(id);
+  });
+
+  // Lắng nghe thay đổi cho từng App duy nhất
+  uniqueAppIds.forEach(appId => {
     const docRef = doc(db, "downloads", appId);
     
-    // Lắng nghe thay đổi từ Database, ai tải là số tự nhảy trên màn hình tất cả mọi người
     onSnapshot(docRef, (docSnap) => {
       if (docSnap.exists()) {
-        const count = docSnap.data().count;
-        const countElement = document.getElementById(`count-${appId}`);
-        if (countElement) {
-          countElement.innerText = formatNumber(count);
-        }
+        const latestCount = docSnap.data().count;
+        // Cập nhật cho TẤT CẢ các thẻ có cùng data-app-id (kể cả ở mục Hot và mục bên dưới)
+        document.querySelectorAll(`[data-app-id="${appId}"] .download-count`).forEach(el => {
+          el.innerText = formatNumber(latestCount);
+        });
       }
     });
   });
 
-  // 3. Hàm xử lý khi người dùng bấm tải file
-  window.downloadApp = async function(appId, fileUrl) {
-    // Bắt đầu tải file ngay lập tức để trải nghiệm người dùng mượt mà
+  // 3. HÀM XỬ LÝ KHI BẤM TẢI XUỐNG
+  window.downloadApp = async function(element, fileUrl) {
+    const appId = element.getAttribute('data-app-id');
+    if (!appId) return;
+
+    // Kích hoạt tải file
     const link = document.createElement('a');
     link.href = fileUrl;
     link.setAttribute('download', '');
@@ -845,32 +856,32 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     link.click();
     document.body.removeChild(link);
 
-    // Chống spam click: Kiểm tra xem trình duyệt này đã tải app này trong phiên này chưa
+    // Lấy con số hiện tại đang hiển thị trên giao diện làm số gốc (nếu DB chưa có)
+    const countEl = element.querySelector('.download-count');
+    const currentDisplayCount = countEl ? parseNumber(countEl.innerText) : 0;
+
+    // Chống spam click trong cùng 1 phiên truy cập (Xóa dòng dưới nếu muốn test bấm liên tục)
     const storageKey = `downloaded_${appId}`;
-    if (sessionStorage.getItem(storageKey)) {
-      return; // Đã tính lượt tải rồi thì không cộng thêm nữa
-    }
+    if (sessionStorage.getItem(storageKey)) return;
 
     try {
       const docRef = doc(db, "downloads", appId);
       const docSnap = await getDoc(docRef);
 
       if (docSnap.exists()) {
-        // Cộng thêm 1 lượt tải thật vào Database
+        // Nếu đã có trên Firebase -> Cộng thêm 1
         await updateDoc(docRef, {
           count: increment(1)
         });
       } else {
-        // Nếu app chưa có trên Database thì tạo mới với lượt tải là 1
-        await setDoc(docRef, { count: 1 });
+        // Nếu chưa có trên Firebase -> Lấy số gốc trên web + 1 và lưu lên Firebase
+        await setDoc(docRef, { 
+          count: currentDisplayCount + 1 
+        });
       }
 
-      // Đánh dấu đã tải trong phiên này
       sessionStorage.setItem(storageKey, 'true');
     } catch (error) {
-      console.error("Lỗi cập nhật lượt tải:", error);
-    }
-  };
-</script>
+      console.error("Lỗi Firebase:", error);
 
 </body></html>
