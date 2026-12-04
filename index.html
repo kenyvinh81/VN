@@ -793,44 +793,84 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
   });
 })();
 </script>
-<script>
-  function formatDownloads() {
-    // Hàm định dạng số chuẩn (VD: 42449 -> 42.4K)
-    const formatter = new Intl.NumberFormat('en-US', {
-      notation: 'compact',
-      maximumFractionDigits: 1
-    });
+<!-- Nhúng thư viện Firebase -->
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getFirestore, doc, onSnapshot, updateDoc, increment, setDoc, getDoc } from "https://gstatic.com";
 
-    // Tìm tất cả các phần tử văn bản trên trang
-    const walker = document.createTreeWalker(
-      document.body,
-      NodeFilter.SHOW_TEXT,
-      null,
-      false
-    );
+  // 1. Cấu hình Firebase của bạn (Lấy miễn phí tại ://google.com)
+  const firebaseConfig = {
+    apiKey: "API_KEY_CUA_BAN",
+    authDomain: "PROJECT_://firebaseapp.com",
+    projectId: "PROJECT_ID",
+    storageBucket: "PROJECT_://appspot.com",
+    messagingSenderId: "SENDER_ID",
+    appId: "APP_ID"
+  };
 
-    let node;
-    while ((node = walker.nextNode())) {
-      // Tìm cụm từ có dạng "42.449 lượt tải"
-      const regex = /(\d{1,3}(?:\.\d{3})+|\d+)\s*lượt tải/g;
-      
-      if (regex.test(node.nodeValue)) {
-        node.nodeValue = node.nodeValue.replace(regex, (match, numStr) => {
-          // Xóa dấu chấm phân cách hàng nghìn để lấy số nguyên chuẩn (42.449 -> 42449)
-          const rawNumber = parseInt(numStr.replace(/\./g, ''), 10);
-          
-          // Nếu dưới 1.000 thì giữ nguyên, từ 1.000 trở lên thì rút gọn thành K
-          if (rawNumber >= 1000) {
-            return `${formatter.format(rawNumber)} lượt tải`;
-          }
-          return `${rawNumber} lượt tải`;
-        });
-      }
-    }
+  // Khởi tạo Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Hàm định dạng số có dấu chấm (VD: 42449 -> 42.449)
+  function formatNumber(num) {
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   }
 
-  // Chạy hàm ngay khi trang tải xong
-  document.addEventListener('DOMContentLoaded', formatDownloads);
+  // 2. Tự động lắng nghe và cập nhật số lượt tải REAL-TIME lên giao diện
+  const appIds = ['vietmitv', 'get-out', 'phim4k', 'chophim']; // Điền danh sách ID các app của bạn
+
+  appIds.forEach(appId => {
+    const docRef = doc(db, "downloads", appId);
+    
+    // Lắng nghe thay đổi từ Database, ai tải là số tự nhảy trên màn hình tất cả mọi người
+    onSnapshot(docRef, (docSnap) => {
+      if (docSnap.exists()) {
+        const count = docSnap.data().count;
+        const countElement = document.getElementById(`count-${appId}`);
+        if (countElement) {
+          countElement.innerText = formatNumber(count);
+        }
+      }
+    });
+  });
+
+  // 3. Hàm xử lý khi người dùng bấm tải file
+  window.downloadApp = async function(appId, fileUrl) {
+    // Bắt đầu tải file ngay lập tức để trải nghiệm người dùng mượt mà
+    const link = document.createElement('a');
+    link.href = fileUrl;
+    link.setAttribute('download', '');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    // Chống spam click: Kiểm tra xem trình duyệt này đã tải app này trong phiên này chưa
+    const storageKey = `downloaded_${appId}`;
+    if (sessionStorage.getItem(storageKey)) {
+      return; // Đã tính lượt tải rồi thì không cộng thêm nữa
+    }
+
+    try {
+      const docRef = doc(db, "downloads", appId);
+      const docSnap = await getDoc(docRef);
+
+      if (docSnap.exists()) {
+        // Cộng thêm 1 lượt tải thật vào Database
+        await updateDoc(docRef, {
+          count: increment(1)
+        });
+      } else {
+        // Nếu app chưa có trên Database thì tạo mới với lượt tải là 1
+        await setDoc(docRef, { count: 1 });
+      }
+
+      // Đánh dấu đã tải trong phiên này
+      sessionStorage.setItem(storageKey, 'true');
+    } catch (error) {
+      console.error("Lỗi cập nhật lượt tải:", error);
+    }
+  };
 </script>
 
 </body></html>
